@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Solitaire — Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+
+<!-- Top bar -->
+<div id="topbar">
+  <a class="tb-logo" href="index.html">♠ <span>ROYAL</span> SOLITAIRE</a>
+
+  <div id="stats-bar">
+    <div class="stat-pill">⏱ <b id="el-time">0:00</b></div>
+    <div class="stat-pill">↕ <b id="el-moves">0</b></div>
+    <div class="stat-pill">★ <b id="el-score">0</b></div>
+  </div>
+
+  <div class="tb-gap"></div>
+
+  <div id="toolbar">
+    <button class="tbtn" id="btn-undo"    onclick="undo()" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
+    <button class="tbtn" id="btn-redo"    onclick="redo()" disabled title="Redo (Ctrl+Y)">↪ Redo</button>
+    <button class="tbtn" id="btn-hint"    onclick="hint()" title="Hint (H)">💡 Hint</button>
+    <button class="tbtn" id="btn-history" onclick="toggleHistory()" title="Move History">📜 History</button>
+    <button class="tbtn gold" onclick="newGame()">New Game</button>
+  </div>
+</div>
+
+<!-- Motivational banner -->
+<div id="motiv-banner"></div>
+
+<!-- Game area -->
+<div id="game-wrap">
+  <div id="top-row">
+    <div style="display:flex;gap:8px;position:relative">
+      <div class="slot" id="stock-slot"></div>
+      <div class="slot" id="waste-slot"></div>
+    </div>
+    <div class="tr-gap"></div>
+    <div id="foundations">
+      <div class="slot" id="f0"></div>
+      <div class="slot" id="f1"></div>
+      <div class="slot" id="f2"></div>
+      <div class="slot" id="f3"></div>
+    </div>
+  </div>
+  <div id="tableau">
+    <div class="tab-col" id="t0"></div>
+    <div class="tab-col" id="t1"></div>
+    <div class="tab-col" id="t2"></div>
+    <div class="tab-col" id="t3"></div>
+    <div class="tab-col" id="t4"></div>
+    <div class="tab-col" id="t5"></div>
+    <div class="tab-col" id="t6"></div>
+  </div>
+</div>
+
+<!-- Move History Sidebar -->
+<div id="history-sidebar">
+  <div class="sidebar-header">
+    Move History
+    <button class="sidebar-close" onclick="toggleHistory()">✕</button>
+  </div>
+  <div id="history-list"></div>
+</div>
+
+<!-- Auto-complete button -->
+<button id="auto-complete-btn" onclick="autoComplete()">
+  ⚡ Auto-Complete
+</button>
+
+<!-- Achievement popup -->
+<div id="ach-popup">
+  <div class="ach-pop-icon">🏆</div>
+  <div>
+    <div class="ach-pop-title">Achievement Unlocked</div>
+    <div class="ach-pop-name" id="ach-pop-name"></div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast"></div>
+
+<!-- Win overlay -->
+<div id="win-overlay">
+  <div class="win-crown">👑</div>
+  <h2>Congratulations, Your Majesty</h2>
+  <p class="win-msg">You Have Conquered the Realm. A Victory Worthy of a King.</p>
+  <div class="win-grid">
+    <div class="win-stat"><span class="wsn" id="ws-time">—</span><div class="wsl">Time</div></div>
+    <div class="win-stat"><span class="wsn" id="ws-moves">—</span><div class="wsl">Moves</div></div>
+    <div class="win-stat"><span class="wsn" id="ws-score">—</span><div class="wsl">Score</div></div>
+  </div>
+  <div class="win-life" id="win-life"></div>
+  <div class="win-btns">
+    <button class="btn-win" onclick="newGame()">Play Again</button>
+    <button class="btn-win ghost" onclick="location.href='index.html'">← Main Menu</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

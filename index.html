@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Solitaire — A Game of Strategy, Fortune, and Elegance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing-page">
+
+<!-- Sparkle canvas for animated background -->
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- 3D Carousel background -->
+<div class="carousel-bg">
+  <div class="slider">
+    <div class="item" style="--i:1">
+      <img src="https://ik.imagekit.io/sri05/queen.jpg" alt="Queen">
+    </div>
+    <div class="item" style="--i:2">
+      <img src="https://ik.imagekit.io/sri05/queen.jpg" alt="Ace">
+    </div>
+    <div class="item" style="--i:3">
+      <img src="https://ik.imagekit.io/sri05/queen.jpg" alt="Jack">
+    </div>
+    <div class="item" style="--i:4">
+      <img src="https://ik.imagekit.io/sri05/queen.jpg" alt="King">
+    </div>
+  </div>
+</div>
+
+<!-- Main landing content -->
+<div class="landing-wrap">
+
+  <!-- Crown ornament -->
+  <div class="crown-wrap">
+    <svg class="crown-svg" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 24L16 40H48L56 24L44 32L32 16L20 32L8 24Z" fill="#D4AF37"/>
+      <circle cx="32" cy="16" r="4" fill="#f0d060"/>
+      <circle cx="20" cy="32" r="3.5" fill="#f0d060"/>
+      <circle cx="44" cy="32" r="3.5" fill="#f0d060"/>
+      <circle cx="8"  cy="24" r="3" fill="#f0d060"/>
+      <circle cx="56" cy="24" r="3" fill="#f0d060"/>
+      <rect x="14" y="40" width="36" height="6" rx="1" fill="#D4AF37"/>
+    </svg>
+  </div>
+
+  <!-- Title block -->
+  <div class="landing-title-block">
+    <div class="landing-royal">ROYAL</div>
+    <h1 class="landing-title">SOLITAIRE</h1>
+    <p class="landing-sub">A Game of Strategy, Fortune, and Elegance</p>
+  </div>
+
+  <!-- Ornament divider -->
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span class="ornament-diamond">◆</span>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="sn" id="ls-played">0</span>
+      <div class="sl">Games Played</div>
+    </div>
+    <div class="stat-box">
+      <span class="sn" id="ls-won">0</span>
+      <div class="sl">Victories</div>
+    </div>
+    <div class="stat-box">
+      <span class="sn" id="ls-winrate">—</span>
+      <div class="sl">Win Rate</div>
+    </div>
+    <div class="stat-box">
+      <span class="sn" id="ls-best">—</span>
+      <div class="sl">Best Score</div>
+    </div>
+  </div>
+
+  <!-- Main menu panel -->
+  <div class="menu-panel">
+    <a class="btn-royal btn-primary" href="game.html" id="btn-play">
+      <span class="btn-icon"></span> Play Game 
+    </a>
+    <a class="btn-royal btn-secondary hidden" href="game.html" id="btn-resume">
+      <span class="btn-icon">↪</span> Resume Game
+    </a>
+    <button class="btn-royal btn-secondary" onclick="openModal('how')">
+      <span class="btn-icon"></span> How to Play
+    </button>
+    <button class="btn-royal btn-secondary" onclick="openModal('ach')">
+      <span class="btn-icon"></span> Achievements
+    </button>
+    <button class="btn-royal btn-secondary" onclick="openModal('settings')">
+      <span class="btn-icon"></span> Settings
+    </button>
+  </div>
+
+  <!-- Card suits row -->
+  <div class="suits-row">
+    <div class="suit-badge black">♠</div>
+    <div class="suit-badge red">♥</div>
+    <div class="suit-badge red">♦</div>
+    <div class="suit-badge black">♣</div>
+  </div>
+
+</div>
+
+<!-- Modals -->
+
+<!-- How to Play Modal -->
+<div class="modal-overlay" id="modal-how">
+  <div class="modal-box">
+    <div class="modal-title">
+      📖 How to Play
+      <button class="modal-close" onclick="closeModal('how')">Close</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-text">
+          <h4>Build Descending Sequences</h4>
+          <p>In the tableau, stack cards in descending rank order, alternating colors (red on black, black on red).</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-text">
+          <h4>Move Aces to Foundations</h4>
+          <p>Move Aces to the four foundation piles at the top. Build each foundation suit in ascending order (A→2→3...→K).</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-text">
+          <h4>Draw from Stock</h4>
+          <p>Click the stock pile to draw cards. Toggle between Draw 1 and Draw 3 modes in Settings.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">4</div>
+        <div class="how-text">
+          <h4>Only Kings on Empty Columns</h4>
+          <p>Empty tableau columns can only be filled with a King or a sequence starting with a King.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">5</div>
+        <div class="how-text">
+          <h4>Win by Completing All Foundations</h4>
+          <p>Move all 52 cards to the four foundation piles to achieve victory!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Achievements Modal -->
+<div class="modal-overlay" id="modal-ach">
+  <div class="modal-box">
+    <div class="modal-title">
+      🏆 Achievements
+      <button class="modal-close" onclick="closeModal('ach')">Close</button>
+    </div>
+    <div class="ach-grid" id="ach-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="modal-settings">
+  <div class="modal-box">
+    <div class="modal-title">
+      ⚙ Settings
+      <button class="modal-close" onclick="closeModal('settings')">Close</button>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div class="settings-row">
+        <div class="settings-label">
+          Draw Mode
+          <small>Cards drawn from stock</small>
+        </div>
+        <button class="toggle-btn" id="set-draw" onclick="toggleSetting('draw')">Draw 1</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label">
+          Auto-Complete
+          <small>Automatically move cards to foundations when possible</small>
+        </div>
+        <button class="toggle-btn" id="set-auto" onclick="toggleSetting('auto')">Off</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label">
+          Sound Effects
+          <small>Play audio on card moves and wins</small>
+        </div>
+        <button class="toggle-btn on" id="set-sound" onclick="toggleSetting('sound')">On</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const canvas = document.getElementById('sparkle-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const sparkles = [];
+function createSparkle() {
+  sparkles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2 + 1,
+    speedY: Math.random() * 0.5 + 0.2,
+    opacity: Math.random() * 0.4 + 0.3,
+    life: Math.random() * 200 + 100
+  });
+}
+
+function drawSparkles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sparkles.forEach((s, i) => {
+    s.y += s.speedY;
+    s.life--;
+    if (s.life <= 0 || s.y > canvas.height) {
+      sparkles.splice(i, 1);
+      return;
+    }
+    ctx.fillStyle = `rgba(212,175,55,${s.opacity * (s.life / 200)})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+setInterval(() => {
+  if (sparkles.length < 50) createSparkle();
+  drawSparkles();
+}, 50);
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ═══════════════════════════════════════════════════════
+//  LIFE STATS & RESUME BUTTON
+// ═══════════════════════════════════════════════════════
+function loadLifeStats() {
+  try {
+    const save = localStorage.getItem('sol_save');
+    const stats = JSON.parse(localStorage.getItem('sol_stats') || '{}');
+
+    if (save) {
+      document.getElementById('btn-resume').classList.remove('hidden');
+    }
+
+    if (stats.played) {
+      document.getElementById('ls-played').textContent = stats.played;
+      document.getElementById('ls-won').textContent = stats.won || 0;
+      const wr = stats.played ? Math.round(((stats.won || 0) / stats.played) * 100) + '%' : '—';
+      document.getElementById('ls-winrate').textContent = wr;
+      document.getElementById('ls-best').textContent = stats.bestScore || '—';
+    }
+  } catch (e) {}
+}
+
+// Clear save on "Play Game"
+document.getElementById('btn-play').addEventListener('click', () => {
+  localStorage.removeItem('sol_save');
+});
+
+// ═══════════════════════════════════════════════════════
+//  MODALS
+// ═══════════════════════════════════════════════════════
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+  if (id === 'ach') loadAchievements();
+  if (id === 'settings') loadSettings();
+}
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════════════
+//  ACHIEVEMENTS
+// ═══════════════════════════════════════════════════════
+const ACHIEVEMENTS = [
+  { id: 'first_win',    icon: '🏆', name: 'First Victory',     desc: 'Win your first game' },
+  { id: 'perfect_game', icon: '💎', name: 'Flawless Strategy', desc: 'Win without using Undo' },
+  { id: 'speed_demon',  icon: '⚡', name: 'Speed Demon',       desc: 'Win in under 3 minutes' },
+  { id: 'five_wins',    icon: '🎖', name: 'Noble Champion',    desc: 'Win 5 games' },
+  { id: 'high_score',   icon: '⭐', name: 'Royal Fortune',     desc: 'Score over 1000 points' },
+  { id: 'streak_3',     icon: '🔥', name: 'Winning Streak',   desc: 'Win 3 games in a row' }
+];
+
+function loadAchievements() {
+  const unlocked = JSON.parse(localStorage.getItem('sol_ach') || '{}');
+  const grid = document.getElementById('ach-grid');
+  grid.innerHTML = '';
+  ACHIEVEMENTS.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'ach-card' + (unlocked[a.id] ? ' unlocked' : '');
+    div.innerHTML = `
+      <div class="ach-icon">${unlocked[a.id] ? a.icon : '🔒'}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════════════════
+let settings = { draw: 1, auto: false, sound: true };
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('sol_settings') || '{}');
+    settings = { ...settings, ...saved };
+  } catch (e) {}
+  document.getElementById('set-draw').textContent = 'Draw ' + settings.draw;
+  document.getElementById('set-auto').textContent = settings.auto ? 'On' : 'Off';
+  document.getElementById('set-auto').classList.toggle('on', settings.auto);
+  document.getElementById('set-sound').textContent = settings.sound ? 'On' : 'Off';
+  document.getElementById('set-sound').classList.toggle('on', settings.sound);
+}
+
+function toggleSetting(key) {
+  if (key === 'draw') {
+    settings.draw = settings.draw === 1 ? 3 : 1;
+    document.getElementById('set-draw').textContent = 'Draw ' + settings.draw;
+  } else if (key === 'auto') {
+    settings.auto = !settings.auto;
+    document.getElementById('set-auto').textContent = settings.auto ? 'On' : 'Off';
+    document.getElementById('set-auto').classList.toggle('on', settings.auto);
+  } else if (key === 'sound') {
+    settings.sound = !settings.sound;
+    document.getElementById('set-sound').textContent = settings.sound ? 'On' : 'Off';
+    document.getElementById('set-sound').classList.toggle('on', settings.sound);
+  }
+  localStorage.setItem('sol_settings', JSON.stringify(settings));
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+loadLifeStats();
+loadSettings();
+</script>
+
+</body>
+</html>
